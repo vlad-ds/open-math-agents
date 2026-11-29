@@ -4,6 +4,20 @@ Marcel Novaes reduced the agreement of two formulas for time-delay statistics to
 
 [Original question](https://mathoverflow.net/questions/414165/identity-involving-schur-polynomials-binomial-coefficients-and-contents-of-part) · [Novaes, equations (19), (21), and (30)–(35)](https://arxiv.org/pdf/2209.05963) · [Published paper](https://doi.org/10.1016/j.physd.2022.133611)
 
+Novaes's [April 2026 survey, section 4.2](https://arxiv.org/pdf/2604.13193#page=7) identifies the outstanding identity in the ideal-contact time-delay model. A [second proof using determinants](giambelli.md) shows exactly why the hook cases imply every case. The two proofs work by different methods.
+
+## Physical consequence
+
+The Wigner–Smith time-delay matrix $Q$ describes the delays of waves scattered by an open chaotic cavity. In the ideal-contact model with broken time-reversal symmetry, equation (27) of Novaes's paper computes a family of delay statistics by adding contributions from classical paths. Equation (28) gives the random-matrix prediction for the same statistics. The theorem below identifies these formulas coefficient by coefficient in the inverse number of channels, for every partition. For example, $(2,2)$ is the first shape outside the hook family. With $M\ge4$ channels and classical dwell time $\tau_D$, the resulting identity reads
+
+$$
+\mathbb E\!\left[(\operatorname{Tr} Q)^4
++3(\operatorname{Tr} Q^2)^2
+-4(\operatorname{Tr} Q)(\operatorname{Tr} Q^3)\right]=(M\tau_D)^4 .
+$$
+
+Indeed the expression inside brackets is $12s_{(2,2)}(Q)$; the diagram is its own transpose and its hook product is $12$. The random-matrix prediction itself was already known. The step proved here is its agreement with the semiclassical sum for arbitrary shapes. [Araujo's October 2026 work](https://arxiv.org/pdf/2610.04170#page=3) takes the ideal-contact random-matrix prediction as input and studies the effect of a tunnel barrier.
+
 ## Statement
 
 For a partition $\nu$, write $H_\nu$ for its product of hook lengths, $D_\nu$ for its number of diagonal boxes, and $t_\nu$ for the product of its nonzero contents. A box in row $i$ and column $j$ has content $j-i$. Put
@@ -79,7 +93,3 @@ For each coefficient of $M^{-d}$, the sum in (2) is finite and both sides are po
 By the hook-content formula, $s_\rho(1^M)=P_\rho(M)/H_\rho$. Hence $1/(H_\rho P_\rho(M))=1/(H_\rho^2s_\rho(1^M))$. Dropping $H_\rho^2$ changes the assertion. For example take $\lambda=(1)$. In degrees one to three the Schur expansion of $\sum_{j\ge1}p_j(x)$ is $s_1+(s_2-s_{11})+(s_3-s_{21}+s_{111})$. In the first posted sum the two size-two terms contribute $-4$ to the coefficient of $M^{-3}$ and the three size-three terms contribute $24-3+24=45$. Sizes above three contribute zero. The resulting coefficient is $41$, while the posted right side $1/M$ has coefficient zero. The edited formula on the same page gives $-2+(8-1+8)=13$ at the same order. These discrepancies concern the two posted formulas. Equation (30), proved above, keeps the hook factors throughout.
 
 This is a written proof. It has not been formalized in Lean.
-
-## Verification
-
-Run `python3 check.py --degree 16 --max-shape-size 10` to reproduce the independent exact coefficient check on 138 partitions. The written argument proves the all-partitions result. The script checks finite truncations.
